@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PokeAPI</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <div id="cabecera">
+        <h1>Practicas JavaScript</h1>
+    </div>
+
+    <div id="menu">
+        <a href="index.html" class="item_menu">Inicio</a>
+        <a href="animaciones.html" class="item_menu">Animaciones</a>
+        <a href="juego.html" class="item_menu">Juego</a>
+    </div>
+
+    <div class="contenedor">
+        <h1>PokeAPI</h1>
+
+        <div class="buscador">
+            <input type="text" id="pokemonInput" placeholder="Ingresa un Pokémon...">
+            <button onclick="buscarPokemon()">Buscar</button>
+        </div>
+
+        <div id="card" class="card oculto">
+            <img id="imagenPokemon" src="" alt="Pokémon">
+
+            <h2 id="nombrePokemon"></h2>
+
+            <div class="info">
+                <p><b>Experiencia Base:</b> <span id="expBase"></span></p>
+                <p><b>Altura:</b> <span id="altura"></span></p>
+                <p><b>Peso:</b> <span id="peso"></span></p>
+                <p><b>Tipos:</b> <span id="tipos"></span></p>
+                <p><b>Habilidades:</b> <span id="habilidades"></span></p>
+            </div>
+        </div>
+
+        <p id="error" class="error"></p>
+    </div>
+
+<script>
+function buscarPokemon() {
+    let nombre = document.getElementById("pokemonInput").value.toLowerCase();
+    let card = document.getElementById("card");
+    let error = document.getElementById("error");
+
+    if (nombre === "") {
+        error.textContent = "Escribe un nombre de Pokémon";
+        card.classList.add("oculto");
+        return;
+    }
+
+    fetch(`https://pokeapi.co/api/v2/pokemon/${nombre}`)
+        .then(res => {
+            if (!res.ok) throw new Error("No encontrado");
+            return res.json();
+        })
+        .then(data => {
+            error.textContent = "";
+            card.classList.remove("oculto");
+
+            document.getElementById("nombrePokemon").textContent = data.name.toUpperCase();
+            document.getElementById("imagenPokemon").src = data.sprites.other["official-artwork"].front_default;
+            document.getElementById("expBase").textContent = data.base_experience;
+            document.getElementById("altura").textContent = (data.height / 10) + " m";
+            document.getElementById("peso").textContent = (data.weight / 10) + " kg";
+
+            document.getElementById("tipos").textContent =
+                data.types.map(t => t.type.name).join(", ");
+
+            document.getElementById("habilidades").textContent =
+                data.abilities.map(a => a.ability.name).join(", ");
+        })
+        .catch(() => {
+            card.classList.add("oculto");
+            error.textContent = "Pokémon no encontrado";
+        });
+}
+</script>
+
+</body>
+</html>

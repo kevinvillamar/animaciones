@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Efecto Neón Rastro</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <div id="cabecera">
+        <h1>Practicas JavaScript</h1>
+    </div>
+
+    <div id="menu">
+        <a href="index.html" class="item_menu">Inicio</a>
+        <a href="animaciones.html" class="item_menu">Animaciones</a>
+        <a href="juego.html" class="item_menu">Juego</a>
+    </div>
+    <div id="animacion"></div>
+
+    <script>
+        const animacion = document.getElementById('animacion');
+
+        function createNeonParticle(x, y) {
+            const particle = document.createElement('div');
+            animacion.appendChild(particle);
+
+            const size = Math.random() * 20 + 10; 
+            particle.style.width = size + "px";
+            particle.style.height = size + "px";
+            particle.style.borderRadius = "50%";
+            particle.style.position = "absolute";
+            particle.style.left = x - size/2 + "px";
+            particle.style.top = y - size/2 + "px";
+            particle.style.backgroundColor = "#0ff";
+            particle.style.boxShadow = `0 0 10px #0ff, 0 0 20px #0ff, 0 0 30px #0ff`;
+            particle.style.opacity = "1";
+            particle.style.pointerEvents = "none";
+            particle.style.transition = "transform 0.5s linear, opacity 0.5s linear";
+
+            setTimeout(() => {
+                particle.style.transform = `translateY(-50px) scale(0.5)`;
+                particle.style.opacity = "0";
+            }, 0);
+
+            setTimeout(() => {
+                particle.remove();
+            }, 500);
+        }
+
+        animacion.addEventListener('mousemove', (e) => {
+            const rect = animacion.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            for(let i=0; i<3; i++) {
+                createNeonParticle(x + Math.random()*10-5, y + Math.random()*10-5);
+            }
+        });
+    </script>
+</body>
+</html>
